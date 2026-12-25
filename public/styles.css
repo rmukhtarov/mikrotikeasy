@@ -205,7 +205,7 @@ ol.apply code { font: 12.5px var(--mono); background: var(--bg); border: 1px sol
 .dg-pmi em { font-style: normal; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dg-pm-wan { border-left-color: #4aa3df; } .dg-pm-lan { border-left-color: var(--ok); } .dg-pm-guest { border-left-color: var(--warn); } .dg-pm-off { border-left-color: var(--muted); opacity: .7; }
 /* AI_ENABLED=false: plain configurator */
-html[data-ai="0"] #vAi, html[data-ai="0"] #aiView, html[data-ai="0"] footer { display: none !important; }
+html[data-ai="0"] #vAi, html[data-ai="0"] #aiView, html[data-ai="0"] .ft-ai { display: none !important; }
 .dg-camline { stroke: color-mix(in srgb, #8b6fd6 65%, var(--line)); }
 .dg-camwall { stroke: #8b6fd6; stroke-width: 2; stroke-dasharray: 8 5; }
 .dg-camt { fill: #8b6fd6; }
@@ -286,3 +286,6 @@ html[data-ai="0"] #vAi, html[data-ai="0"] #aiView, html[data-ai="0"] footer { di
 .lk-undo summary { cursor: pointer; font-weight: 600; }
 pre, code { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
 .lk-rostag { font-size: 12px; font-weight: 600; color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 55%, transparent); border-radius: 999px; padding: 1px 10px; }
+
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover, footer a:focus-visible { color: var(--accent); text-decoration: underline; }

@@ -17,7 +17,7 @@ export const STR = {
     warn: 'Skripti tətbiq etməzdən əvvəl oxuyun, əvvəlcə laboratoriya cihazında sınayın və /export ilə ehtiyat nüsxə götürün.',
     how: 'Necə işləyir',
     steps: ['Təsvir edin və ya /export yapışdırın', 'Model seçdiyiniz versiya (v6 və ya v7) üçün RouterOS skripti yazır və onu öz qaydalarına qarşı yoxlayır', 'Server əlavə yoxlama aparır; problem olarsa, avtomatik düzəliş edilir', 'Skripti oxuyun, kopyalayın və ya .rsc kimi yükləyin'],
-    error: 'Xəta', model: 'Model',
+    error: 'Xəta', model: 'Model', releases: 'Yeni versiyalar və yükləmələr (GitHub)',
     ex: {
       edge: ['Ofis edge router', 'WAN ether1-də ISP-dən DHCP client. LAN bridge-lan: ether2-ether5, şəbəkə 192.168.88.0/24, şlüz 192.168.88.1, DHCP pool 192.168.88.10-192.168.88.254. Winbox/SSH yalnız LAN-dan. WAN-da standart masquerade.'],
       pppoe: ['PPPoE server + RADIUS', 'ether2-də abunəçilər üçün PPPoE server, RADIUS 10.0.0.10 ilə autentifikasiya və accounting. Pool 10.10.0.2-10.10.254.254, local address 10.10.0.1. Uplink ether1 (statik IP, sonra verəcəm). İdarəetmə yalnız 10.8.0.0/24 admin şəbəkəsindən.'],
@@ -43,7 +43,7 @@ export const STR = {
     warn: 'Перед применением прочитайте скрипт, проверьте его на лабораторном устройстве и сделайте резервную копию через /export.',
     how: 'Как это работает',
     steps: ['Опишите сеть или вставьте /export', 'Модель пишет скрипт RouterOS для выбранной версии (v6 или v7) и сверяет его со своими правилами', 'Сервер дополнительно проверяет скрипт и при проблемах запускает автоисправление', 'Прочитайте скрипт, скопируйте или скачайте как .rsc'],
-    error: 'Ошибка', model: 'Модель',
+    error: 'Ошибка', model: 'Модель', releases: 'Новые версии и загрузки (GitHub)',
     ex: {
       edge: ['Офисный edge-роутер', 'WAN на ether1, DHCP client от провайдера. LAN bridge-lan: ether2-ether5, сеть 192.168.88.0/24, шлюз 192.168.88.1, DHCP pool 192.168.88.10-192.168.88.254. Winbox/SSH только из LAN. Стандартный masquerade на WAN.'],
       pppoe: ['PPPoE-сервер + RADIUS', 'PPPoE-сервер для абонентов на ether2, аутентификация и accounting через RADIUS 10.0.0.10. Pool 10.10.0.2-10.10.254.254, local address 10.10.0.1. Аплинк ether1 (статический IP, дам позже). Управление только из админ-сети 10.8.0.0/24.'],
@@ -69,7 +69,7 @@ export const STR = {
     warn: 'Read the script before applying it, try it on a lab device first, and take a backup with /export.',
     how: 'How it works',
     steps: ['Describe the network or paste an /export', 'The model writes a RouterOS script for the chosen version (v6 or v7) and checks it against its rules', 'The server runs its own checks and triggers an automatic fix if needed', 'Read the script, then copy it or download it as .rsc'],
-    error: 'Error', model: 'Model',
+    error: 'Error', model: 'Model', releases: 'New versions and downloads (GitHub)',
     ex: {
       edge: ['Office edge router', 'WAN on ether1, DHCP client from the ISP. LAN bridge-lan on ether2-ether5, subnet 192.168.88.0/24, gateway 192.168.88.1, DHCP pool 192.168.88.10-192.168.88.254. Winbox/SSH from LAN only. Standard masquerade on WAN.'],
       pppoe: ['PPPoE server + RADIUS', 'Subscriber PPPoE server on ether2, authentication and accounting via RADIUS 10.0.0.10. Pool 10.10.0.2-10.10.254.254, local address 10.10.0.1. Uplink ether1 (static IP, I will provide it). Management only from the 10.8.0.0/24 admin subnet.'],

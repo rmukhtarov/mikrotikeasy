@@ -103,5 +103,5 @@ document.addEventListener('click', async (e) => {
 $('input').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) runIt(); });
 
 wizard = createWizard($('wizView'), { lang: () => lang, labels: () => devices, toast: (m) => toast(m) });
-fetch('/api/info').then((r) => r.json()).then((i) => { devices = i.devices; if (i.model) $('modelName').textContent = i.model; render(); }).catch(() => {});
+fetch('/api/info').then((r) => r.json()).then((i) => { devices = i.devices; if (i.model) $('modelName').textContent = i.model; if (i.version) $('appVer').textContent = `MikrotikEasy ${/^\d/.test(i.version) ? `v${i.version}` : i.version}`; render(); }).catch(() => {});
 render();
