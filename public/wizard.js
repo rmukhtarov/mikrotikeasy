@@ -1,5 +1,5 @@
 import { WZ } from './wizard-i18n.js';
-import { DEVICE_PORTS, defaultSpec, build, defaultPool, int2ip, geoList, isWgKey, wgClientIps, wgClientConf, ascii, subnet } from './wizard-core.js';
+import { DEVICE_PORTS, defaultSpec, build, defaultPool, int2ip, geoList, isWgKey, wgClientIps, wgClientConf, ascii, subnet, wanVlan } from './wizard-core.js';
 import { wgKeypair, wgPsk } from './wg-keys.js';
 import { renderDiagram } from './diagram.js';
 
@@ -230,6 +230,9 @@ export function createWizard(root, { lang: getLang, labels, toast }) {
     let h = `<div class="grid2">${field(t.type, select(`${key}.type`, typeOpts))}${field(t.port, select(`${key}.port`, ports().map((p) => [p, p])))}</div>`;
     if (w.type === 'static') h += `<div class="grid3">${field(t.ip, input(`${key}.ip`, 'placeholder="203.0.113.10"'))}${field(t.prefix, select(`${key}.prefix`, [['', '—'], ...prefixes(8, 30)], false))}${field(t.gateway, input(`${key}.gateway`, 'placeholder="203.0.113.9"'))}</div>`;
     if (w.type === 'pppoe') h += `<div class="grid2">${field(t.user, input(`${key}.user`))}${field(t.pass, pass(`${key}.pass`))}</div>`;
+    // ISP hands the line over as a trunk: internet comes tagged in a VLAN on this port
+    h += `<div class="secopt">${check_(`${key}.vlanOn`, t.vlanOn)}<small>${esc(t.vlanOnHint)}</small></div>`;
+    if (w.vlanOn) h += `<div class="grid2">${field(t.vlanId, input(`${key}.vlan`, 'inputmode="numeric" placeholder="100" maxlength="4"'), t.vlanIdHint)}</div>`;
     return h;
   }
 
@@ -261,7 +264,12 @@ export function createWizard(root, { lang: getLang, labels, toast }) {
         const bw = dev.bw !== 'no';
         let rows = '';
         for (const p of ports()) {
-          if (wanPorts.includes(p)) { rows += `<tr class="wanrow"><td><b>${p}</b></td><td colspan="4">${p === spec.wan1.port ? 'WAN1' : 'WAN2'}</td></tr>`; continue; }
+          if (wanPorts.includes(p)) {
+            // a trunk port may carry both WANs, each in its own VLAN
+            const on = [['WAN1', spec.wan1], ...(spec.wan2.enabled ? [['WAN2', spec.wan2]] : [])].filter(([, w]) => w.type !== 'lte' && w.port === p);
+            rows += `<tr class="wanrow"><td><b>${p}</b></td><td colspan="4">${on.map(([n, w]) => (wanVlan(w) ? `${n} (VLAN ${wanVlan(w)})` : n)).join(' + ')}</td></tr>`;
+            continue;
+          }
           spec.ports[p] ||= { role: 'lan', down: '', up: '' };
           const roles = [['lan', t.rLan], ...(spec.guest.enabled ? [['guest', t.rGuest]] : []), ...(spec.cams?.enabled ? [['cam', t.rCam]] : []), ['off', t.rOff]];
           rows += `<tr><td><b>${p}</b></td><td>${select(`ports.${p}.role`, roles)}</td><td><input data-p="ports.${p}.desc" value="${esc(spec.ports[p].desc || '')}" placeholder="${esc(t.descPh)}" maxlength="60"></td>`

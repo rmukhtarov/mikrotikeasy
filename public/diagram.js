@@ -1,6 +1,6 @@
 // Live, animated picture of what the Master is about to configure.
 // Plain words next to every element, so nobody has to know what a router symbol means.
-import { DEVICE_PORTS, geoList, subnet } from './wizard-core.js';
+import { DEVICE_PORTS, geoList, subnet, wanVlan } from './wizard-core.js';
 
 const DG = {
   az: {
@@ -274,7 +274,9 @@ export function renderDiagram(spec, lang, step, sim, label = '') {
       const wi = wans.findIndex((w) => (w.type === 'lte' ? (w.lteIf || 'lte1') : w.port) === p);
       const v = (spec.ports || {})[p] || {};
       const role = wi >= 0 ? 'wan' : (v.role === 'guest' && !guest) || (v.role === 'cam' && !camsOn) ? 'off' : v.role || 'lan';
-      const what = wi >= 0 ? (two ? t.isp(wi + 1) : t.internet) : role === 'guest' ? t.roleGuest : role === 'cam' ? t.roleCam : role === 'off' ? t.off : t.roleLan;
+      // a trunk port may carry both WANs, each in its own VLAN
+      const onPort = wans.map((w, i) => [w, i]).filter(([w]) => (w.type === 'lte' ? (w.lteIf || 'lte1') : w.port) === p);
+      const what = wi >= 0 ? onPort.map(([w, i]) => `${two ? t.isp(i + 1) : t.internet}${wanVlan(w) ? ` · VLAN ${wanVlan(w)}` : ''}`).join(' + ') : role === 'guest' ? t.roleGuest : role === 'cam' ? t.roleCam : role === 'off' ? t.off : t.roleLan;
       return `<div class="dg-pmi dg-pm-${role}"><code>${esc(p)}</code><span>${esc(what)}</span>${v.desc && wi < 0 ? `<em>${esc(v.desc)}</em>` : ''}</div>`;
     }).join('')}</div></div>`;
   }

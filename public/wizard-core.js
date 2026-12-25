@@ -78,7 +78,9 @@ const MSG = {
   az: {
     badIp: (f) => `${f}: IP ünvanı düzgün deyil.`, badPrefix: (f) => `${f}: maska (prefix) 8 ilə 30 arasında olmalıdır.`,
     need: (f) => `${f} doldurulmalıdır.`, poolOut: 'DHCP aralığı LAN şəbəkəsindən kənardadır.', poolOrder: 'DHCP aralığının başlanğıcı sonundan böyükdür.',
-    samePort: 'İki WAN eyni portda ola bilməz.', overlap: 'Qonaq şəbəkəsi LAN ilə üst-üstə düşür.', gwOut: (w) => `${w}: gateway həmin şəbəkədə deyil.`,
+    samePort: 'İki WAN eyni portda ola bilməz (eyni trunk portunda yalnız fərqli VLAN ID ilə).', badVlan: (w) => `${w}: VLAN ID 1-4094 arasında rəqəm olmalıdır.`,
+    nVlan: (w, id, port) => `${w}: provayder xətti trunk ilə verir, internet VLAN ${id} (tagged) ilə ${port} portundadır. Skript ${port} üzərində VLAN interfeysi yaradır və internet ona qurulur. İnternet gəlmirsə, VLAN ID-ni provayderdən dəqiqləşdirin: /interface vlan print, /ip dhcp-client print.`,
+overlap: 'Qonaq şəbəkəsi LAN ilə üst-üstə düşür.', gwOut: (w) => `${w}: gateway həmin şəbəkədə deyil.`,
     fwdOut: (n) => `Yönləndirmə "${n}": daxili IP LAN-da deyil.`, badRate: (f) => `${f}: sürət düzgün deyil (məs. 20 və ya 20M).`, noLan: 'Heç bir LAN portu seçilməyib.',
     badGeo: 'Ölkə kodları 2 hərfli olmalıdır, vergüllə: məs. AZ, TR, GE.',
     nGeoAllow: (c) => `Ölkə filtri: port yönləndirmələrə yalnız ${c} IP-lərindən icazə var. Siyahılar iwik.org-dan router açılanda və hər gün yüklənir; ilk dəfə internet qoşulandan sonra əl ilə işlədin: /system script run geo-update. Yoxlamaq: /system script print where name=geo-update (şərhdə son uğurlu yeniləmə tarixi və ya PROBLEM yazılır). Yüklənən fayl qırıqdırsa, köhnə siyahı saxlanır. Siyahı yüklənməyibsə, yönləndirmələr bağlı qalır. Diqqət: /import yüklənən faylı skript kimi icra edir, yəni router hər gün iwik.org-a etibar edir (HTTPS ilə yüklənir).`,
@@ -143,7 +145,9 @@ const MSG = {
   ru: {
     badIp: (f) => `${f}: неверный IP-адрес.`, badPrefix: (f) => `${f}: маска (префикс) должна быть от 8 до 30.`,
     need: (f) => `Заполните поле ${f}.`, poolOut: 'Диапазон DHCP выходит за пределы сети LAN.', poolOrder: 'Начало диапазона DHCP больше конца.',
-    samePort: 'Два WAN не могут быть на одном порту.', overlap: 'Гостевая сеть пересекается с LAN.', gwOut: (w) => `${w}: шлюз не в этой сети.`,
+    samePort: 'Два WAN не могут быть на одном порту (на одном trunk-порту только с разными VLAN ID).', badVlan: (w) => `${w}: VLAN ID должен быть числом от 1 до 4094.`,
+    nVlan: (w, id, port) => `${w}: провайдер отдаёт линию транком, интернет идёт в VLAN ${id} (tagged) на порту ${port}. Скрипт создаёт VLAN-интерфейс на ${port}, и интернет настраивается на нём. Если интернета нет, уточните VLAN ID у провайдера: /interface vlan print, /ip dhcp-client print.`,
+overlap: 'Гостевая сеть пересекается с LAN.', gwOut: (w) => `${w}: шлюз не в этой сети.`,
     fwdOut: (n) => `Проброс "${n}": внутренний IP не в LAN.`, badRate: (f) => `${f}: неверная скорость (напр. 20 или 20M).`, noLan: 'Не выбран ни один LAN-порт.',
     badGeo: 'Коды стран — 2 буквы через запятую, например AZ, TR, GE.',
     nGeoAllow: (c) => `Фильтр стран: проброс портов разрешён только с IP ${c}. Списки загружаются с iwik.org при старте роутера и раз в сутки; в первый раз после подключения интернета запустите вручную: /system script run geo-update. Проверка: /system script print where name=geo-update (в комментарии дата последнего успешного обновления или PROBLEM). При битой загрузке остаётся старый список. Пока список не загружен, проброс закрыт. Внимание: /import выполняет загруженный файл как скрипт, то есть роутер ежедневно доверяет iwik.org (загрузка по HTTPS).`,
@@ -208,7 +212,9 @@ const MSG = {
   en: {
     badIp: (f) => `${f}: invalid IP address.`, badPrefix: (f) => `${f}: prefix must be between 8 and 30.`,
     need: (f) => `${f} is required.`, poolOut: 'DHCP range is outside the LAN subnet.', poolOrder: 'DHCP range start is after its end.',
-    samePort: 'Both WANs cannot use the same port.', overlap: 'Guest network overlaps the LAN.', gwOut: (w) => `${w}: gateway is not in that subnet.`,
+    samePort: 'Both WANs cannot use the same port (on one trunk port only with different VLAN IDs).', badVlan: (w) => `${w}: the VLAN ID must be a number from 1 to 4094.`,
+    nVlan: (w, id, port) => `${w}: the ISP delivers the line as a trunk, internet is in VLAN ${id} (tagged) on ${port}. The script makes a VLAN interface on ${port} and sets up the internet on it. If the internet does not come up, confirm the VLAN ID with the ISP: /interface vlan print, /ip dhcp-client print.`,
+overlap: 'Guest network overlaps the LAN.', gwOut: (w) => `${w}: gateway is not in that subnet.`,
     fwdOut: (n) => `Forward "${n}": internal IP is not in the LAN.`, badRate: (f) => `${f}: invalid speed (e.g. 20 or 20M).`, noLan: 'No LAN port selected.',
     badGeo: 'Country codes are 2 letters, comma separated, e.g. AZ, TR, GE.',
     nGeoAllow: (c) => `Country filter: port forwards are open only to IPs from ${c}. Lists are loaded from iwik.org at boot and daily; the first time, run it by hand once the internet is up: /system script run geo-update. To check: /system script print where name=geo-update (the comment shows the last good update or PROBLEM). A broken download keeps the old list. Until a list is loaded, the forwards stay closed. Note: /import runs the downloaded file as a script, so the router trusts iwik.org every day (downloaded over HTTPS).`,
@@ -278,8 +284,9 @@ export function defaultSpec(device = 'any') {
   d.ports.forEach((p) => { if (p !== 'ether1') ports[p] = { role: 'lan', down: '', up: '' }; });
   return {
     device, ros: '7', identity: 'MikroTik', adminPassword: '', timezone: 'Asia/Baku',
-    wan1: { port: 'ether1', type: 'dhcp', ip: '', prefix: '', gateway: '', user: '', pass: '', apn: 'internet', pin: '', lteIf: 'lte1' },
-    wan2: { enabled: false, port: d.ports[1] || 'ether2', type: d.lteBuiltin ? 'lte' : 'dhcp', ip: '', prefix: '', gateway: '', user: '', pass: '', apn: 'internet', pin: '', lteIf: 'lte1' },
+    // vlanOn/vlan: the ISP hands the line over as a trunk, internet comes tagged in that VLAN on the port
+    wan1: { port: 'ether1', type: 'dhcp', vlanOn: false, vlan: '', ip: '', prefix: '', gateway: '', user: '', pass: '', apn: 'internet', pin: '', lteIf: 'lte1' },
+    wan2: { enabled: false, port: d.ports[1] || 'ether2', type: d.lteBuiltin ? 'lte' : 'dhcp', vlanOn: false, vlan: '', ip: '', prefix: '', gateway: '', user: '', pass: '', apn: 'internet', pin: '', lteIf: 'lte1' },
     failover: { method: 'recursive', check1: '1.1.1.1', check2: '8.8.8.8' },
     dns: '1.1.1.1,8.8.8.8',
     lan: { address: '192.168.88.1', prefix: 24, dhcp: true, poolStart: '', poolEnd: '', lease: '1d' },
@@ -312,6 +319,7 @@ export function validate(spec, lang = 'en') {
       if (ip2int(w.ip) === null) e.push(M.badIp(`${n} IP`)); else if (!s) e.push(M.badPrefix(n));
       if (ip2int(w.gateway) === null) e.push(M.badIp(`${n} gateway`)); else if (s && !inNet(s, ip2int(w.gateway))) e.push(M.gwOut(n));
     }
+    if (w.type !== 'lte' && w.vlanOn && !wanVlan(w)) e.push(M.badVlan(n));
     if (w.type === 'pppoe' && !w.user) e.push(M.need(`${n} PPPoE user`));
     if (w.type === 'lte') {
       if (DEVICE_PORTS[spec.device]?.noLte) e.push(M.noLte);
@@ -320,7 +328,9 @@ export function validate(spec, lang = 'en') {
     }
   }
   const lte1 = spec.wan1.type === 'lte', lte2 = spec.wan2.type === 'lte';
-  if (spec.wan2.enabled && !lte1 && !lte2 && spec.wan2.port === spec.wan1.port) e.push(M.samePort);
+  // one trunk port may carry both WANs, each in its own VLAN
+  if (spec.wan2.enabled && !lte1 && !lte2 && spec.wan2.port === spec.wan1.port
+    && !(wanVlan(spec.wan1) && wanVlan(spec.wan2) && wanVlan(spec.wan1) !== wanVlan(spec.wan2))) e.push(M.samePort);
   if (spec.wan2.enabled && lte1 && lte2 && (spec.wan1.lteIf || 'lte1') === (spec.wan2.lteIf || 'lte1')) e.push(M.sameLte);
   if (spec.wan2.enabled && spec.failover.method === 'recursive') {
     for (const c of ['check1', 'check2']) if (ip2int(spec.failover[c]) === null) e.push(M.badIp(c));
@@ -421,7 +431,9 @@ export function build(spec, lang = 'en') {
   const lan = subnet(spec.lan.address, spec.lan.prefix);
   const guest = spec.guest.enabled ? subnet(spec.guest.address, spec.guest.prefix) : null;
   const wans = [{ n: 1, ...spec.wan1 }, ...(spec.wan2.enabled ? [{ n: 2, ...spec.wan2 }] : [])];
-  const wanIf = (w) => (w.type === 'pppoe' ? `pppoe-wan${w.n}` : w.type === 'lte' ? (w.lteIf || 'lte1') : w.port);
+  // L2 interface of a cable WAN: the port itself, or the VLAN interface on it when the ISP uses a trunk
+  const wanL2 = (w) => (wanVlan(w) ? `wan${w.n}-vlan${wanVlan(w)}` : w.port);
+  const wanIf = (w) => (w.type === 'pppoe' ? `pppoe-wan${w.n}` : w.type === 'lte' ? (w.lteIf || 'lte1') : wanL2(w));
   const isWan = (p) => wans.some((w) => w.type !== 'lte' && w.port === p);
   const portList = Object.entries(spec.ports).filter(([p]) => !isWan(p));
   const lanPorts = portList.filter(([, v]) => v.role === 'lan').map(([p]) => p);
@@ -519,26 +531,31 @@ export function build(spec, lang = 'en') {
     const dist = w.n;
     const recursive = failover && spec.failover.method === 'recursive';
     const check = w.n === 1 ? spec.failover.check1 : spec.failover.check2;
+    const l2 = wanL2(w);
+    if (w.type !== 'lte' && wanVlan(w)) {
+      add(`/interface vlan add name=${l2} interface=${w.port} vlan-id=${wanVlan(w)} comment="WAN${w.n} ISP VLAN ${wanVlan(w)}"`);
+      notes.push(M.nVlan(`WAN${w.n}`, wanVlan(w), w.port));
+    }
     if (w.type === 'lte') {
       const lif = wanIf(w);
       add(`/interface lte apn add name=wan${w.n}-apn apn=${q(String(w.apn || 'internet').trim())} use-peer-dns=yes add-default-route=${recursive ? 'no' : 'yes'} default-route-distance=${dist} comment="WAN${w.n}"`);
       add(`/interface lte set [find name=${lif}] apn-profiles=wan${w.n}-apn${w.pin ? ` pin=${q(w.pin)}` : ''} disabled=no comment="WAN${w.n}"`);
     } else if (w.type === 'pppoe') {
-      add(`/interface pppoe-client add name=pppoe-wan${w.n} interface=${w.port} user=${q(w.user)} password=${q(w.pass || '')} use-peer-dns=yes add-default-route=${recursive ? 'no' : 'yes'} default-route-distance=${dist} disabled=no comment="WAN${w.n}"`);
+      add(`/interface pppoe-client add name=pppoe-wan${w.n} interface=${l2} user=${q(w.user)} password=${q(w.pass || '')} use-peer-dns=yes add-default-route=${recursive ? 'no' : 'yes'} default-route-distance=${dist} disabled=no comment="WAN${w.n}"`);
     } else if (w.type === 'static') {
       const s = subnet(w.ip, w.prefix);
-      add(`/ip address add address=${w.ip}/${s.prefix} interface=${w.port} comment="WAN${w.n}"`);
+      add(`/ip address add address=${w.ip}/${s.prefix} interface=${l2} comment="WAN${w.n}"`);
       if (!recursive) add(`/ip route add dst-address=0.0.0.0/0 gateway=${w.gateway} distance=${dist}${failover ? ' check-gateway=ping' : ''} comment="WAN${w.n} default"`);
     } else {
       if (recursive) {
-        add(`/ip route add dst-address=${check}/32 gateway=${w.port} scope=10 comment="WAN${w.n} check"`);
-        add(`/ip dhcp-client add interface=${w.port} use-peer-dns=yes add-default-route=no comment="WAN${w.n}" script=${q(`:if ($bound=1) do={/ip route set [find comment="WAN${w.n} check"] gateway=$"gateway-address"}`)} disabled=no`);
+        add(`/ip route add dst-address=${check}/32 gateway=${l2} scope=10 comment="WAN${w.n} check"`);
+        add(`/ip dhcp-client add interface=${l2} use-peer-dns=yes add-default-route=no comment="WAN${w.n}" script=${q(`:if ($bound=1) do={/ip route set [find comment="WAN${w.n} check"] gateway=$"gateway-address"}`)} disabled=no`);
       } else {
         if (v6 && failover) {
           // v6 dhcp-client has no check-gateway: keep a static default route with check-gateway, refreshed by the lease script
           const sc = `:if ($bound=1) do={/ip route remove [find comment="WAN${w.n} default"]; /ip route add dst-address=0.0.0.0/0 gateway=$"gateway-address" distance=${dist} check-gateway=ping comment="WAN${w.n} default"} else={/ip route remove [find comment="WAN${w.n} default"]}`;
-          add(`/ip dhcp-client add interface=${w.port} use-peer-dns=yes add-default-route=no comment="WAN${w.n}" script=${q(sc)} disabled=no`);
-        } else add(`/ip dhcp-client add interface=${w.port} use-peer-dns=yes add-default-route=yes default-route-distance=${dist}${failover ? ' check-gateway=ping' : ''} comment="WAN${w.n}" disabled=no`);
+          add(`/ip dhcp-client add interface=${l2} use-peer-dns=yes add-default-route=no comment="WAN${w.n}" script=${q(sc)} disabled=no`);
+        } else add(`/ip dhcp-client add interface=${l2} use-peer-dns=yes add-default-route=yes default-route-distance=${dist}${failover ? ' check-gateway=ping' : ''} comment="WAN${w.n}" disabled=no`);
       }
     }
     if (recursive) {
@@ -547,6 +564,8 @@ export function build(spec, lang = 'en') {
     }
     add(`/interface list member add interface=${wanIf(w)} list=WAN`);
   }
+  // internet NAT right after the WANs, as one full command: it is in place even if a later line fails on import
+  add('/ip firewall nat add chain=srcnat action=masquerade out-interface-list=WAN comment="masquerade"');
   if (wans.some((w) => w.type === 'lte')) { notes.push(M.nLte); if (failover) notes.push(M.nLteData); }
   if (failover) {
     notes.push(spec.failover.method === 'recursive' ? M.nRecursive(spec.failover.check1, spec.failover.check2) : M.nSimple);
@@ -671,7 +690,7 @@ export function build(spec, lang = 'en') {
       add('add chain=geo action=drop comment="geo: country not allowed"');
     } else geoCc.forEach((c) => add(`add chain=geo action=drop src-address-list=${c} comment="geo block ${c}"`));
   }
-  add('/ip firewall nat', 'add chain=srcnat action=masquerade out-interface-list=WAN comment="masquerade"');
+  if (spec.forwards.length) add('/ip firewall nat');
   const routerIps = [spec.lan.address, ...(guest ? [spec.guest.address] : [])];
   for (const f of spec.forwards) {
     const protos = f.proto === 'both' ? ['tcp', 'udp'] : [f.proto || 'tcp'];
@@ -1050,6 +1069,13 @@ export function ztSubnet(spec) {
 
 const WG_KEY = /^[A-Za-z0-9+/]{42}[AEIMQUYcgkosw048]=$/;   // 32-byte base64 key
 export const isWgKey = (k) => WG_KEY.test(String(k || ''));
+// VLAN ID of a cable WAN when the ISP hands it over as a trunk (tagged); 0 = untagged or not valid
+export function wanVlan(w) {
+  if (!w || w.type === 'lte' || !w.vlanOn) return 0;
+  const s = String(w.vlan ?? '').trim();
+  const n = Number(s);
+  return /^\d+$/.test(s) && n >= 1 && n <= 4094 ? n : 0;
+}
 // MTU of the tunnel: 1420 normally; 1412 when any enabled WAN is PPPoE (1492 - 80 bytes WireGuard overhead)
 export function wgMtu(spec) {
   const wans = [spec.wan1, ...(spec.wan2?.enabled ? [spec.wan2] : [])];

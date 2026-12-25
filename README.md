@@ -31,6 +31,8 @@ schema and server-side lint rules.
 <p align="center"><img src="docs/diagram-failover.svg" alt="Failover: the main line is cut and traffic moves to LTE" width="820"></p>
 
 - **Connection types:** DHCP, static IP, PPPoE, or an LTE modem (built-in or USB, with APN and SIM PIN).
+- **ISP trunk (tagged VLAN):** when the ISP delivers the line as a trunk, enter the internet VLAN ID and the
+  WAN runs on a VLAN interface on that port. Both WANs can share one trunk port with different VLAN IDs.
 - **Second line with failover:** recursive checks that ping real internet hosts, so failover also happens
   when the provider fails and not only when the cable is pulled. A simple gateway check is also available.
 - **Failover simulation:** *Cut the main line* in the app shows the traffic moving to the backup.
